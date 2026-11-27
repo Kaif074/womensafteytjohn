@@ -160,7 +160,8 @@ function setService(name, state) {
 
 function triggerSOS(timeText) {
   sosActive = true; sosTime = timeText;
-  $("statusCard").classList.replace("safe", "alert");
+  $("statusCard").classList.remove("safe");
+  $("statusCard").classList.add("alert");
   $("statusIcon").textContent = "🚨";
   $("statusTitle").textContent = "SOS ACTIVATED";
   $("statusText").textContent = "Emergency signal is being sent to police, ambulance, fire brigade and your emergency contacts.";
@@ -184,7 +185,8 @@ function triggerSOS(timeText) {
 function clearSOS() {
   sosActive = false; stopAlarm();
   timers.forEach(clearTimeout); timers = [];
-  $("statusCard").classList.replace("alert", "safe");
+  $("statusCard").classList.remove("alert");
+  $("statusCard").classList.add("safe");
   $("statusIcon").textContent = "🛡️";
   $("statusTitle").textContent = "You are safe";
   $("statusText").textContent = "Device is online. No SOS has been triggered.";
@@ -233,9 +235,10 @@ $("safeBtn").addEventListener("click", () => {
   update(LATEST, { pressed: false, status: "CANCELLED" }).catch(() => toast("Could not update Firebase."));
 });
 
-$("firebaseLoginForm").addEventListener("submit", (e) => {
+document.addEventListener("submit", (e) => {
+  if (e.target.id !== "firebaseLoginForm") return;
   e.preventDefault();
-  const form = e.currentTarget;
+  const form = e.target;
   const email = $("firebaseEmail").value.trim();
   const passwordInput = $("firebasePassword");
   const submitButton = form.querySelector('button[type="submit"]');

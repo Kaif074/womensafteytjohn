@@ -58,11 +58,11 @@ function App() {
           </form>
         </section>
 
-        <section id="statusCard" className="hero safe">
+        <section id="statusCard" className="hero">
           <div className="hero-icon" id="statusIcon">🛡️</div>
           <div className="hero-text">
-            <h2 id="statusTitle">You are safe</h2>
-            <p id="statusText">Device is online. No SOS has been triggered.</p>
+            <h2 id="statusTitle">Device status unavailable</h2>
+            <p id="statusText">Sign in to check the device and alert status.</p>
           </div>
           <button id="safeBtn" className="btn light hidden">I'm safe – cancel SOS</button>
         </section>
